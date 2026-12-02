@@ -1,0 +1,11 @@
+plugins{ id 'com.android.application' }
+if (file('google-services.json').exists()) { apply plugin: 'com.google.gms.google-services' }
+android{
+ namespace 'com.evlogeite.app'
+ compileSdk 34
+ defaultConfig{ applicationId 'com.evlogeite.app'; minSdk 21; targetSdk 33; versionCode 41; versionName '1.1.2' }
+ signingConfigs{ rel{ if (System.getenv('KEYSTORE_PATH')) { storeFile file(System.getenv('KEYSTORE_PATH')); storePassword System.getenv('KEYSTORE_PASSWORD'); keyAlias System.getenv('KEY_ALIAS'); keyPassword System.getenv('KEY_PASSWORD') } } }
+ buildTypes{ release{ signingConfig signingConfigs.rel; minifyEnabled false } }
+ compileOptions{ sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies{ implementation platform('com.google.firebase:firebase-bom:33.5.1'); implementation 'com.google.firebase:firebase-messaging'; implementation 'com.google.android.gms:play-services-auth:21.2.0' }
